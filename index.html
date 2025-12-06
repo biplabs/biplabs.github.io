@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bip Labs Inc.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Colors sampled roughly from the provided image */
+            --brand-mint: #B2F2E3;
+            --brand-purple: #590D96;
+            --brand-white: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--brand-mint);
+            color: var(--brand-purple);
+            font-family: 'Space Mono', monospace;
+            overflow: hidden; /* Keep it clean */
+        }
+
+        /* The Script Font for the main titles */
+        .font-script {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Custom Hand-Drawn Stroke Animation */
+        .drawn-icon {
+            stroke: var(--brand-purple);
+            stroke-width: 3.5px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: var(--brand-white);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .drawn-icon:hover {
+            transform: scale(1.1) rotate(-2deg);
+        }
+
+        /* Jump animation for the pawn */
+        @keyframes jump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .pawn-jumper {
+            animation: jump 0.8s infinite ease-in-out;
+            transform-box: fill-box;
+            transform-origin: center bottom;
+        }
+
+        /* Link Styling */
+        a.main-link {
+            text-decoration: none;
+            color: var(--brand-purple);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Tiny corner texts */
+        .corner-text {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 700;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between p-6 relative">
+
+    <!-- Top Corners -->
+    <div class="flex justify-between w-full z-10">
+        <div class="corner-text">Bip Labs Inc.</div>
+        <div class="corner-text text-right">Est. Awhile Back</div>
+    </div>
+
+    <!-- Main Content Centered -->
+    <main class="flex-grow flex flex-col items-center justify-center relative z-20">
+        
+        <!-- Big Header Title -->
+        <h1 class="font-script text-6xl md:text-8xl mb-12 text-center select-none drop-shadow-sm">
+            Hello, World!
+        </h1>
+
+        <!-- The Interactive Link Group -->
+        <a href="https://chess.biplabs.com" class="main-link group">
+            
+            <!-- Custom Hand-Drawn SVG Icon -->
+            <div class="relative w-48 h-48 md:w-64 md:h-64 flex items-center justify-center">
+                
+                <!-- The SVG -->
+                <svg viewBox="0 0 200 200" class="w-full h-full overflow-visible">
+                    
+                    <!-- The Chess Board / Piece Graphic -->
+                    <g class="drawn-icon group-hover:stroke-[4px]">
+                        
+                        <!-- BOARD BASE (Isometric style) -->
+                        <!-- Top Surface Outline -->
+                        <path d="M 30 130 L 100 100 L 170 130 L 100 160 Z" />
+                        
+                        <!-- Side/Thickness -->
+                        <path d="M 30 130 L 30 150 L 100 180 L 170 150 L 170 130" />
+                        <path d="M 100 160 L 100 180" /> <!-- Center corner edge -->
+
+                        <!-- CHECKERBOARD GRID (Hand drawn feel) -->
+                        <!-- Lines going bottom-left to top-right -->
+                        <path d="M 48 138 L 118 108" fill="none" />
+                        <path d="M 65 145 L 135 115" fill="none" />
+                        <path d="M 82 152 L 152 122" fill="none" />
+                        
+                        <!-- Lines going top-left to bottom-right -->
+                        <path d="M 48 122 L 118 152" fill="none" />
+                        <path d="M 65 115 L 135 145" fill="none" />
+                        <path d="M 82 108 L 152 138" fill="none" />
+
+                        <!-- THE PAWN (Jumping) -->
+                        <g class="pawn-jumper">
+                            <!-- Head -->
+                            <circle cx="100" cy="60" r="15" />
+                            <!-- Collar -->
+                            <path d="M 90 75 L 110 75 L 115 85 L 85 85 Z" />
+                            <!-- Body -->
+                            <path d="M 85 85 Q 80 110, 70 130 L 130 130 Q 120 110, 115 85 Z" />
+                            <!-- Base -->
+                            <path d="M 70 130 L 130 130 L 135 145 L 65 145 Z" />
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Label -->
+            <span class="font-script text-3xl md:text-4xl mt-2 group-hover:scale-105 transition-transform">
+                Play Chess
+            </span>
+        </a>
+
+    </main>
+
+    <!-- Bottom Footer Info -->
+    <div class="flex justify-between w-full z-10 items-end">
+        <div class="corner-text">
+            <a href="#" class="hover:underline">biplabs.com</a>
+        </div>
+
+        <div class="corner-text text-right">
+            Vancouver, BC<br>
+            © 2025
+        </div>
+    </div>
+
+    <!-- Subtle Grain/Texture Overlay for that retro print feel -->
+    <div class="fixed inset-0 pointer-events-none opacity-20 z-0" 
+         style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');">
+    </div>
+
+</body>
+</html>
